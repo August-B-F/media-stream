@@ -1,0 +1,95 @@
+/* Theming via CSS custom properties. The accent and light/dark mode are user-settable
+   (see ThemeContext in App.jsx) and persisted to localStorage. */
+:root {
+  --accent: #5b8cff;
+  --bg: #0e0f13;
+  --bg-elev: #171922;
+  --fg: #e8eaf0;
+  --fg-dim: #9aa0b0;
+  --border: #262a37;
+  --radius: 10px;
+}
+:root[data-theme='light'] {
+  --bg: #f6f7fb;
+  --bg-elev: #ffffff;
+  --fg: #14161d;
+  --fg-dim: #5b6072;
+  --border: #e3e6ef;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 20px;
+  padding: 12px 24px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav .brand { font-weight: 700; letter-spacing: -0.02em; }
+.nav .brand b { color: var(--accent); }
+.nav a { color: var(--fg-dim); font-weight: 500; }
+.nav a.active { color: var(--fg); }
+.nav .spacer { flex: 1; }
+.nav input {
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--fg);
+  border-radius: 8px; padding: 7px 12px; width: 220px;
+}
+.icon-btn {
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--fg);
+  border-radius: 8px; padding: 7px 10px;
+}
+
+.page { max-width: 1240px; margin: 0 auto; padding: 24px; }
+.rows { display: flex; flex-direction: column; gap: 32px; }
+.row h2 { font-size: 15px; margin: 0 0 12px; color: var(--fg-dim); font-weight: 600; }
+.row .strip { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+
+.card { flex: 0 0 150px; width: 150px; }
+.card .poster {
+  width: 150px; height: 225px; border-radius: var(--radius); overflow: hidden;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; color: var(--fg-dim);
+}
+.card .poster img { width: 100%; height: 100%; object-fit: cover; }
+.card .title { margin-top: 8px; font-size: 13px; font-weight: 600; }
+.card .sub { font-size: 12px; color: var(--fg-dim); }
+.badge {
+  display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent);
+}
+
+.detail { display: grid; grid-template-columns: 240px 1fr; gap: 28px; }
+.detail .poster-lg { width: 240px; height: 360px; border-radius: var(--radius); overflow: hidden; background: var(--bg-elev); border: 1px solid var(--border); }
+.detail .poster-lg img { width: 100%; height: 100%; object-fit: cover; }
+.detail h1 { margin: 0 0 4px; letter-spacing: -0.02em; }
+.detail .meta-line { color: var(--fg-dim); margin-bottom: 14px; }
+.detail p.overview { max-width: 60ch; }
+.sources { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.source-btn {
+  display: flex; align-items: center; gap: 12px; text-align: left;
+  background: var(--bg-elev); border: 1px solid var(--border); color: var(--fg);
+  border-radius: var(--radius); padding: 12px 14px; width: 100%;
+}
+.source-btn:hover { border-color: var(--accent); }
+.source-btn .q { font-weight: 700; min-width: 52px; }
+.source-btn .lbl { color: var(--fg-dim); font-size: 13px; }
+.cta {
+  background: var(--accent); color: white; border: none; border-radius: var(--radius);
+  padding: 11px 20px; font-weight: 600;
+}
+
+.player-wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.player-wrap video { width: 100%; border-radius: var(--radius); background: #000; aspect-ratio: 16/9; }
+.muted { color: var(--fg-dim); }
+.empty { padding: 60px 0; text-align: center; color: var(--fg-dim); }

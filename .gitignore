@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# secrets / local config
+.env
+.env.*
+!.env.example
+
+# server runtime state (progress, library, cached posters)
+server/data/
+server/media/
+
+# build output
+web/dist/
+dist/
+build/
+
+# logs / os / editor
+*.log
+npm-debug.log*
+.DS_Store
+.idea/
+.vscode/

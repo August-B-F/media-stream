@@ -1,0 +1,15 @@
+{
+  "name": "media-server-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted media streaming platform: React client + zero-dependency Node server with a decoupled metadata layer and a pluggable, source-agnostic content interface.",
+  "workspaces": ["server", "web"],
+  "scripts": {
+    "start": "node server/src/index.mjs",
+    "server": "node server/src/index.mjs",
+    "test": "node --test server",
+    "build:web": "npm --workspace web run build",
+    "dev:web": "npm --workspace web run dev"
+  },
+  "license": "MIT"
+}
