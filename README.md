@@ -154,14 +154,14 @@ dependencies (React, Vite, hls.js).
 # 1. Start the server (streams the bundled public-domain catalog immediately)
 cd server
 node src/index.mjs
-# → media-server on http://localhost:3000
+# -> media-server on http://localhost:3000
 #   sources: local, public-domain
 
 # 2. In another terminal, run the web client in dev mode (proxies /api to :3000)
 cd web
 npm install
 npm run dev
-# → http://localhost:5173
+# -> http://localhost:5173
 ```
 
 For a single-origin deployment, build the client and let the server host it:
@@ -270,7 +270,7 @@ and what does not:
 - No transcoding or server-side HLS segmentation. Playback is progressive (MP4/WebM) or a
   passthrough of whatever container the source serves. `hls.js` is wired on the client so an HLS
   source would play, but the server produces no HLS.
-- Cross-provider matching (TMDB item → local file) is a filename heuristic on normalized title
+- Cross-provider matching (TMDB item -> local file) is a filename heuristic on normalized title
   plus optional year/`SxxExx`. It can mismatch or miss; there is no content fingerprinting.
 - Authentication is a single shared bearer token (single-user). There are no user accounts or
   sessions.
